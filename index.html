@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FridgeFoto.dk – Lej hybrid-kameraer, film & magneter til festen</title>
+    <style>
+        /* 1. GLOBALE RETRO-FARVER & FONTS (Mobile First) */
+        :root {
+            --bg-color: #FAF7F2;      /* Varm, blød cremefarve (fotopapir-vibe) */
+            --text-dark: #1E1E1E;     /* Dyb koksgrå til god kontrast */
+            --accent-orange: #C85A32; /* Terracotta/rustrød til opmærksomhed */
+            --accent-green: #3B5B43;  /* Støvet skovgrøn til varme knapper */
+            --card-white: #FFFFFF;    /* Kridhvid til Polaroid-rammer */
+            --shadow-light: rgba(0, 0, 0, 0.08);
+            --shadow-dark: rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent; /* Fjerner grim boks på mobil-klik */
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.5;
+            font-size: 16px;
+        }
+
+        /* 2. LAYOUT & CONTAINER */
+        .container {
+            width: 100%;
+            padding: 0 20px;
+            margin: 0 auto;
+            max-width: 600px; /* Centreret og kompakt på store skærme */
+        }
+
+        h1, h2, h3 {
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+        }
+
+        /* 3. HERO-SEKTION (Med dit hero.jpg) */
+        .hero {
+            position: relative;
+            background-color: #ECE7DF;
+            overflow: hidden;
+            border-bottom: 2px solid rgba(0,0,0,0.05);
+        }
+
+        .hero-img {
+            width: 100%;
+            height: auto;
+            max-height: 280px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .hero-content {
+            padding: 24px 20px 32px 20px;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background-color: var(--accent-orange);
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 100px;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .hero h1 {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        /* 4. POLAROID-KORT STYLING (Instax-Vibe) */
+        .polaroid {
+            background-color: var(--card-white);
+            padding: 10px 10px 24px 10px;
+            box-shadow: 0 4px 12px var(--shadow-dark);
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            margin: 20px auto;
+            max-width: 280px;
+        }
+
+        .polaroid.tilt-left { transform: rotate(-2deg); }
+        .polaroid.tilt-right { transform: rotate(1.5deg); }
+
+        .polaroid img {
+            width: 100%;
+            aspect-ratio: 3/4;
+            object-fit: cover;
+            display: block;
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+
+        .polaroid-caption {
+            font-family: "Georgia", serif;
+            font-style: italic;
+            text-align: center;
+            font-size: 14px;
+            margin-top: 12px;
+            color: #333;
+        }
+
+        /* 5. HVAD ER DET? */
+        .intro-section {
+            padding: 40px 0;
+            background-color: var(--bg-color);
+        }
+
+        .section-title {
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 28px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 3px;
+            background-color: var(--accent-orange);
+            margin: 8px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        /* 6. SÅDAN VIRKER DET */
+        .trin-container {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .trin-kort {
+            background: var(--card-white);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 6px var(--shadow-light);
+            border: 1px solid rgba(0,0,0,0.03);
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .trin-nummer {
+            background-color: var(--accent-green);
+            color: white;
+            font-weight: 800;
+            font-size: 16px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .trin-tekst h3 {
+            font-size: 18px;
+            margin-bottom: 4px;
+        }
+
+        .trin-tekst p {
+            font-size: 14px;
+            color: #555;
+        }
+
+        /* 7. ENGANGSKAMERAER VS. FRIDGEFOTO */
+        .vs-section {
+            padding: 40px 0;
+            background: #ECE7DF;
+            border-radius: 16px;
+            margin: 40px 0;
+        }
+
+        .vs-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background: var(--card-white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 6px var(--shadow-light);
+        }
+
+        .vs-table th, .vs-table td {
+            padding: 12px 14px;
+            text-align: left;
+            font-size: 13px;
+            border-bottom: 1px solid #F0ECE6;
+        }
+
+        .vs-table th {
+            background-color: var(--text-dark);
+            color: white;
+            font-weight: 700;
+        }
+
+        .vs-highlight {
+            font-weight: 700;
+            color: var(--accent-green);
+        }
+
+        .vs-cross {
+            color: var(--accent-orange);
+            font-weight: 700;
+        }
+
+        /* 8. PRISER & PAKKER */
+        .pakke-kort {
+            background: var(--card-white);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 15px var(--shadow-light);
+            border: 2px solid var(--accent-green);
+            margin: 24px 0;
+            position: relative;
+        }
+
+        .pakke-badge {
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: var(--accent-green);
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            border-radius: 100px;
+        }
+
+        .pakke-navn {
+            font-size: 22px;
+            margin-bottom: 4px;
+        }
+
+        .pakke-pris {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--accent-green);
+            margin-bottom: 16px;
+        }
+
+        .pakke-inkluderer {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 24px;
+            font-size: 15px;
+        }
+
+        .pakke-inkluderer li::before {
+            content: "✓";
+            color: var(--accent-green);
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        /* ALMINDELIG CTA-KNAP */
+        .btn-check-availability {
+            display: block;
+            background-color: var(--accent-orange);
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            text-align: center;
+            padding: 16px 20px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 4px 6px rgba(200, 90, 50, 0.2);
+            transition: background 0.2s;
+        }
+
+        .btn-check-availability:active {
+            background-color: #B54F2B;
+        }
+
+        /* 9. FAQ ACCORDION */
+        .faq-section {
+            padding: 20px 0 40px 0;
+        }
+
+        .faq-item {
+            background: var(--card-white);
+            border-radius: 8px;
+            margin-bottom: 10px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px var(--shadow-light);
+        }
+
+        .faq-question {
+            width: 100%;
+            background: none;
+            border: none;
+            text-align: left;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-answer {
+            padding: 0 16px 16px 16px;
+            font-size: 14px;
+            color: #555;
+            display: none;
+        }
+
+        /* 10. POP-UP KASSE (Modal) */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none; /* Skjult */
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+
+        .modal-box {
+            background: var(--bg-color);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 400px;
+            padding: 28px 24px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+            text-align: center;
+            position: relative;
+            animation: popIn 0.25s ease-out;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 18px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            font-weight: bold;
+            color: #888;
+            cursor: pointer;
+        }
+
+        .modal-title {
+            font-size: 22px;
+            margin-bottom: 8px;
+            font-weight: 800;
+        }
+
+        .modal-desc {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 24px;
+        }
+
+        /* Store trykvenlige mobil-kontakter */
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .contact-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15px;
+            transition: opacity 0.2s;
+        }
+
+        .contact-btn.sms {
+            background-color: var(--accent-orange);
+            color: white;
+        }
+
+        .contact-btn.call {
+            background-color: var(--accent-green);
+            color: white;
+        }
+
+        .contact-btn.email {
+            background-color: var(--text-dark);
+            color: white;
+        }
+
+        /* 11. TROVÆRDIG, DETALJERET FOOTER */
+        footer {
+            background-color: var(--text-dark);
+            color: #A0A0A0;
+            padding: 40px 20px;
+            font-size: 13px;
+            text-align: center;
+            border-top: 2px solid rgba(0,0,0,0.1);
+        }
+
+        footer strong {
+            color: #FFFFFF;
+            display: block;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        footer p {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        footer .links {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        footer a {
+            color: #FFFFFF;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO -->
+    <div class="hero">
+        <img src="hero.jpg" alt="Instax billeder på køleskab" class="hero-img">
+        <div class="hero-content container">
+            <span class="hero-badge">Udlejning i hele Danmark</span>
+            <h1>Giv dine gæster et minde med hjem til køleskabet – samme aften</h1>
+            <p>Lej den komplette FridgeFoto-kasse med 2 retro hybrid-kameraer, 60 film og selvklæbende magneter. Den sjoveste gæsteaktivitet til bryllup, konfirmation og fest!</p>
+        </div>
+    </div>
+
+    <!-- POLAROID DEMO -->
+    <div class="container">
+        <div class="polaroid tilt-left">
+            <img src="hero.jpg" alt="Instax på køleskab tæt på">
+            <div class="polaroid-caption">Det færdige resultat på gæstens køleskab! 👆</div>
+        </div>
+    </div>
+
+    <!-- INTRO-SEKTION -->
+    <div class="intro-section container">
+        <h2 class="section-title">Enkel underholdning, der holder evigt</h2>
+        <p style="text-align: center; color: #555; margin-bottom: 30px;">Instax Mini Evo er moderne hybrid-kameraer. Gæsterne ser billedet på skærmen før de printer – det betyder <strong>nul spildte skud</strong> og kun pletskud med hjem.</p>
+    </div>
+
+    <!-- SÅDAN VIRKER DET -->
+    <div class="container" style="margin-bottom: 40px;">
+        <h2 class="section-title">Sådan virker det</h2>
+
+        <!-- FOTO AF KAMERAET I FESTSTEMNING -->
+        <div class="polaroid tilt-right" style="margin: 0 auto 28px auto;">
+            <img src="kamera.jpg" alt="Instax Mini Evo hybrid-kamera på festbord">
+            <div class="polaroid-caption">Det sjove retro-kamera på festbordet 📸</div>
+        </div>
+
+        <div class="trin-container">
+            <div class="trin-kort">
+                <div class="trin-nummer">1</div>
+                <div class="trin-tekst">
+                    <h3>Modtag kassen</h3>
+                    <p>Hent i Gram eller få sendt med posten. Kassen indeholder kameraer, film, magneter og laminerede guides til bordet.</p>
+                </div>
+            </div>
+            <div class="trin-kort">
+                <div class="trin-nummer">2</div>
+                <div class="trin-tekst">
+                    <h3>Skyd, vælg & print</h3>
+                    <p>Gæsterne tager billedet, godkender det på skærmen og trækker i det analoge print-greb. Herefter sættes en magnet på bagsiden, og billedet hænges op!</p>
+                </div>
+            </div>
+            <div class="trin-kort">
+                <div class="trin-nummer">3</div>
+                <div class="trin-tekst">
+                    <h3>Altid digital backup</h3>
+                    <p>Send eller aflever kassen mandag. Allerede tirsdag får du et link til en privat digital mappe med samtlige billeder, der blev taget til festen.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ENGANGSKAMERAER VS. FRIDGEFOTO -->
+    <div class="container">
+        <div class="vs-section" style="padding: 20px;">
+            <h2 class="section-title" style="margin-bottom: 10px;">Spar skuffelsen</h2>
+            <p style="text-align: center; font-size: 14px; color: #555;">Derfor skal du vælge FridgeFoto i stedet for gammeldags engangskameraer:</p>
+            <table class="vs-table">
+                <thead>
+                    <tr>
+                        <th>Funktion</th>
+                        <th>Engangskamera</th>
+                        <th>FridgeFoto</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Se før du printer</strong></td>
+                        <td class="vs-cross">Nej (masser af mørke, uskarpe skud)</td>
+                        <td class="vs-highlight">Ja (gæsterne printer kun de gode)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Billede med hjem</strong></td>
+                        <td class="vs-cross">Først uger efter (og dyrt at fremkalde)</td>
+                        <td class="vs-highlight">Med det samme (som køleskabs-magnet)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Digital backup</strong></td>
+                        <td class="vs-cross">Nej (eller dyrt tilkøb)</td>
+                        <td class="vs-highlight">Ja, online galleri inkluderet</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- PRIS & PAKKE -->
+    <div class="container">
+        <h2 class="section-title">Hvad koster det?</h2>
+        <div class="pakke-kort">
+            <span class="pakke-badge">Mest populær</span>
+            <h3 class="pakke-navn">Komplet Festkasse</h3>
+            <div class="pakke-pris">1.195 kr. <span style="font-size: 14px; font-weight: normal; color: #555;">/ weekend</span></div>
+            <ul class="pakke-inkluderer">
+                <li>2 stk. Instax Mini Evo (hybrid-kameraer)</li>
+                <li>60 ark film (mulighed for tilkøb)</li>
+                <li>60 stk. selvklæbende magneter til bagsiden</li>
+                <li>Hurtige USB-C opladere & MicroSD-kort</li>
+                <li>Flot kuffert + laminerede guides til festbordene</li>
+                <li>Alle billeder leveret digitalt om tirsdagen</li>
+            </ul>
+            
+            <!-- Ny tryk-knap til modal/pop-up -->
+            <button onclick="openModal()" class="btn-check-availability">
+                Tjek ledighed
+            </button>
+            <p style="font-size: 12px; color: #666; text-align: center; margin-top: 12px;">Returfragt/forsendelse: +99 kr. (Eller gratis afhentning i Gram)</p>
+        </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="container faq-section">
+        <h2 class="section-title">Ofte stillede spørgsmål</h2>
+        <div class="faq-item">
+            <button class="faq-question">Hvad hvis gæsterne printer alle filmene for hurtigt? <span>+</span></button>
+            <div class="faq-answer">I kan tilkøbe ekstra film ved booking, og I betaler kun for de pakker, I rent faktisk bryder plomberingen på. Ubrudte film tages retur uden beregning.</div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question">Hvad sker der, hvis et kamera går i stykker? <span>+</span></button>
+            <div class="faq-answer">Vores kameraer er robuste, men vi ved, at der kan ske uheld til en fest. Almindelig slitage er dækket, og vi har et trygt depositum på 1.200 kr., der dækker, hvis udstyret bortkommer eller lider voldsom overlast.</div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question">Hvor længe har vi udstyret? <span>+</span></button>
+            <div class="faq-answer">Standardleje løber fra torsdag (hvor du kan hente eller modtage pakken) til mandag kl. 16.00, hvor den skal returneres eller afsendes.</div>
+        </div>
+    </div>
+
+    <!-- POP-UP BOKS (KONTAKT) -->
+    <div id="bookingModal" class="modal-overlay" onclick="closeModalOnBg(event)">
+        <div class="modal-box">
+            <button onclick="closeModal()" class="modal-close">×</button>
+            <div class="modal-title">Tjek ledig dato</div>
+            <div class="modal-desc">Kontakt Alexander direkte for at høre, om vi har ledigt til dit arrangement:</div>
+            
+            <div class="contact-links">
+                <a href="sms:+4542645499?body=Hej%20Alexander!%20Jeg%20vil%20gerne%20høre%20om%20I%20har%20ledigt%20til%20min%20fest%20den%20[DATO]" class="contact-btn sms">
+                    💬 Send SMS (+45 42 64 54 99)
+                </a>
+                <a href="tel:+4542645499" class="contact-btn call">
+                    📞 Ring mig op
+                </a>
+                <a href="mailto:fridgefoto@gmail.com?subject=Udlejningsforespørgsel%20via%20FridgeFoto.dk" class="contact-btn email">
+                    ✉️ Send e-mail (fridgefoto@gmail.com)
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- TROVÆRDIG, DETALJERET FOOTER -->
+    <footer>
+        <div class="container">
+            <strong>FRIDGEFOTO.DK</strong>
+            <p>v/Alexander Birk</p>
+            <p>Stampemøllevej 4, 6510 Gram</p>
+            <p>CVR: 34956413</p>
+            <p style="margin-top: 15px;">Mobil: <a href="tel:+4542645499" style="color: #FFFFFF;">42 64 54 99</a>  |  E-mail: <a href="mailto:fridgefoto@gmail.com" style="color: #FFFFFF;">fridgefoto@gmail.com</a></p>
+            <p style="margin-top: 25px; font-size: 11px; color: #666;">© 2026 FridgeFoto.dk. Alle rettigheder forbeholdes.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT TIL FAQ & MODAL -->
+    <script>
+        // FAQ accordion
+        const questions = document.querySelectorAll('.faq-question');
+        questions.forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                const span = question.querySelector('span');
+                
+                if (answer.style.display === 'block') {
+                    answer.style.display = 'none';
+                    span.textContent = '+';
+                } else {
+                    answer.style.display = 'block';
+                    span.textContent = '−';
+                }
+            });
+        });
+
+        // Pop-up modal hændelser
+        const modal = document.getElementById('bookingModal');
+        
+        function openModal() {
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden'; // Forhindrer baggrunds-scroll
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function closeModalOnBg(event) {
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
