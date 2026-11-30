@@ -20,7 +20,7 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            -webkit-tap-highlight-color: transparent; /* Fjerner grim boks på mobil-klik */
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
@@ -36,7 +36,7 @@
             width: 100%;
             padding: 0 20px;
             margin: 0 auto;
-            max-width: 600px; /* Centreret og kompakt på store skærme */
+            max-width: 600px;
         }
 
         h1, h2, h3 {
@@ -71,7 +71,7 @@
             font-weight: 500;
         }
 
-        /* 3. HERO-SEKTION (Med dit hero.jpg) */
+        /* 3. HERO-SEKTION */
         .hero {
             position: relative;
             background-color: #ECE7DF;
@@ -116,7 +116,7 @@
             margin-bottom: 20px;
         }
 
-        /* 4. POLAROID-KORT STYLING (Instax-Vibe) */
+        /* 4. POLAROID-KORT STYLING */
         .polaroid {
             background-color: var(--card-white);
             padding: 10px 10px 24px 10px;
@@ -305,7 +305,6 @@
             margin-right: 8px;
         }
 
-        /* ALMINDELIG CTA-KNAP */
         .btn-check-availability {
             display: block;
             background-color: var(--accent-orange);
@@ -416,7 +415,6 @@
             margin-bottom: 24px;
         }
 
-        /* Store trykvenlige mobil-kontakter */
         .contact-links {
             display: flex;
             flex-direction: column;
@@ -451,7 +449,7 @@
             color: white;
         }
 
-        /* 11. TROVÆRDIG, DETALJERET FOOTER */
+        /* 11. FOOTER */
         footer {
             background-color: var(--text-dark);
             color: #A0A0A0;
@@ -484,12 +482,12 @@
     <!-- TOPBAR MED NAVN & SUBTITLE -->
     <header class="site-header">
         <div class="site-logo">FridgeFoto<span>.dk</span></div>
-        <div class="site-tagline">Instant festfoto & køleskabsmagneter til leje</div>
+        <div class="site-tagline">Instant festfoto &amp; køleskabsmagneter til leje</div>
     </header>
 
-    <!-- HERO -->
+    <!-- 1. HERO (BILLEDE 1: hero.jpg) -->
     <div class="hero">
-        <img src="hero.jpg" alt="Instax billeder på køleskab" class="hero-img">
+        <img src="hero.jpg" alt="Instax billeder på køleskab og kamera på køkkenbord" class="hero-img">
         <div class="hero-content container">
             <span class="hero-badge">Udlejning i hele Danmark</span>
             <h1>Giv dine gæster et minde med hjem til køleskabet – samme aften</h1>
@@ -497,11 +495,11 @@
         </div>
     </div>
 
-    <!-- POLAROID DEMO -->
+    <!-- 2. KAMERA DEMO (BILLEDE 2: kamera.jpg) -->
     <div class="container">
         <div class="polaroid tilt-left">
-            <img src="hero.jpg" alt="Instax på køleskab tæt på">
-            <div class="polaroid-caption">Det færdige resultat på gæstens køleskab! 👆</div>
+            <img src="kamera.jpg" alt="Instax Mini Evo hybrid-kamera på festbord">
+            <div class="polaroid-caption">Det sjove retro-kamera på festbordet 📸</div>
         </div>
     </div>
 
@@ -511,14 +509,13 @@
         <p style="text-align: center; color: #555; margin-bottom: 30px;">Instax Mini Evo er moderne hybrid-kameraer. Gæsterne ser billedet på skærmen før de printer – det betyder <strong>nul spildte skud</strong> og kun pletskud med hjem.</p>
     </div>
 
-    <!-- SÅDAN VIRKER DET -->
+    <!-- 3. SÅDAN VIRKER DET (BILLEDE 3: kasse.jpg) -->
     <div class="container" style="margin-bottom: 40px;">
         <h2 class="section-title">Sådan virker det</h2>
 
-        <!-- FOTO AF KAMERAET I FESTSTEMNING -->
         <div class="polaroid tilt-right" style="margin: 0 auto 28px auto;">
-            <img src="kamera.jpg" alt="Instax Mini Evo hybrid-kamera på festbord">
-            <div class="polaroid-caption">Det sjove retro-kamera på festbordet 📸</div>
+            <img src="kasse.jpg" alt="Åben FridgeFoto festkasse med kameraer, film, magneter og bordguides">
+            <div class="polaroid-caption">Alt pakket og klar i den komplette festkasse 📦</div>
         </div>
 
         <div class="trin-container">
@@ -532,7 +529,7 @@
             <div class="trin-kort">
                 <div class="trin-nummer">2</div>
                 <div class="trin-tekst">
-                    <h3>Skyd, vælg & print</h3>
+                    <h3>Skyd, vælg &amp; print</h3>
                     <p>Gæsterne tager billedet, godkender det på skærmen og trækker i det analoge print-greb. Herefter sættes en magnet på bagsiden, og billedet hænges op!</p>
                 </div>
             </div>
@@ -581,115 +578,4 @@
     </div>
 
     <!-- PRIS & PAKKE -->
-    <div class="container">
-        <h2 class="section-title">Hvad koster det?</h2>
-        <div class="pakke-kort">
-            <span class="pakke-badge">Mest populær</span>
-            <h3 class="pakke-navn">Komplet Festkasse</h3>
-            <div class="pakke-pris">1.195 kr. <span style="font-size: 14px; font-weight: normal; color: #555;">/ weekend</span></div>
-            <ul class="pakke-inkluderer">
-                <li>2 stk. Instax Mini Evo (hybrid-kameraer)</li>
-                <li>60 ark film (mulighed for tilkøb)</li>
-                <li>60 stk. selvklæbende magneter til bagsiden</li>
-                <li>Hurtige USB-C opladere & MicroSD-kort</li>
-                <li>Flot kuffert + laminerede guides til festbordene</li>
-                <li>Alle billeder leveret digitalt om tirsdagen</li>
-            </ul>
-            
-            <button onclick="openModal()" class="btn-check-availability">
-                Tjek ledighed
-            </button>
-            <p style="font-size: 12px; color: #666; text-align: center; margin-top: 12px;">Returfragt/forsendelse: +99 kr. (Eller gratis afhentning i Gram)</p>
-        </div>
-    </div>
-
-    <!-- FAQ -->
-    <div class="container faq-section">
-        <h2 class="section-title">Ofte stillede spørgsmål</h2>
-        <div class="faq-item">
-            <button class="faq-question">Hvad hvis gæsterne printer alle filmene for hurtigt? <span>+</span></button>
-            <div class="faq-answer">I kan tilkøbe ekstra film ved booking, og I betaler kun for de pakker, I rent faktisk bryder plomberingen på. Ubrudte film tages retur uden beregning.</div>
-        </div>
-        <div class="faq-item">
-            <button class="faq-question">Hvad sker der, hvis et kamera går i stykker? <span>+</span></button>
-            <div class="faq-answer">Vores kameraer er robuste, men vi ved, at der kan ske uheld til en fest. Almindelig slitage er dækket, og vi har et trygt depositum på 1.200 kr., der dækker, hvis udstyret bortkommer eller lider voldsom overlast.</div>
-        </div>
-        <div class="faq-item">
-            <button class="faq-question">Hvor længe har vi udstyret? <span>+</span></button>
-            <div class="faq-answer">Standardleje løber fra torsdag (hvor du kan hente eller modtage pakken) til mandag kl. 16.00, hvor den skal returneres eller afsendes.</div>
-        </div>
-    </div>
-
-    <!-- POP-UP BOKS (KONTAKT) -->
-    <div id="bookingModal" class="modal-overlay" onclick="closeModalOnBg(event)">
-        <div class="modal-box">
-            <button onclick="closeModal()" class="modal-close">×</button>
-            <div class="modal-title">Tjek ledig dato</div>
-            <div class="modal-desc">Kontakt Alexander direkte for at høre, om vi har ledigt til dit arrangement:</div>
-            
-            <div class="contact-links">
-                <a href="sms:+4542645499?body=Hej%20Alexander!%20Jeg%20vil%20gerne%20høre%20om%20I%20har%20ledigt%20til%20min%20fest%20den%20[DATO]" class="contact-btn sms">
-                    💬 Send SMS (+45 42 64 54 99)
-                </a>
-                <a href="tel:+4542645499" class="contact-btn call">
-                    📞 Ring mig op
-                </a>
-                <a href="mailto:fridgefoto@gmail.com?subject=Udlejningsforespørgsel%20via%20FridgeFoto.dk" class="contact-btn email">
-                    ✉️ Send e-mail (fridgefoto@gmail.com)
-                </a>
-            </div>
-        </div>
-    </div>
-
-    <!-- TROVÆRDIG, DETALJERET FOOTER -->
-    <footer>
-        <div class="container">
-            <strong>FRIDGEFOTO.DK</strong>
-            <p>v/Alexander Birk</p>
-            <p>Stampemøllevej 4, 6510 Gram</p>
-            <p>CVR: 34956413</p>
-            <p style="margin-top: 15px;">Mobil: <a href="tel:+4542645499" style="color: #FFFFFF;">42 64 54 99</a>  |  E-mail: <a href="mailto:fridgefoto@gmail.com" style="color: #FFFFFF;">fridgefoto@gmail.com</a></p>
-            <p style="margin-top: 25px; font-size: 11px; color: #666;">© 2026 FridgeFoto.dk. Alle rettigheder forbeholdes.</p>
-        </div>
-    </footer>
-
-    <!-- JAVASCRIPT TIL FAQ & MODAL -->
-    <script>
-        // FAQ accordion
-        const questions = document.querySelectorAll('.faq-question');
-        questions.forEach(question => {
-            question.addEventListener('click', () => {
-                const answer = question.nextElementSibling;
-                const span = question.querySelector('span');
-                
-                if (answer.style.display === 'block') {
-                    answer.style.display = 'none';
-                    span.textContent = '+';
-                } else {
-                    answer.style.display = 'block';
-                    span.textContent = '−';
-                }
-            });
-        });
-
-        // Pop-up modal hændelser
-        const modal = document.getElementById('bookingModal');
-        
-        function openModal() {
-            modal.style.display = 'flex';
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeModal() {
-            modal.style.display = 'none';
-            document.body.style.overflow = 'auto';
-        }
-
-        function closeModalOnBg(event) {
-            if (event.target === modal) {
-                closeModal();
-            }
-        }
-    </script>
-</body>
-</html>
+    <div class="
