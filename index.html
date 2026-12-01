@@ -451,29 +451,17 @@
 
         /* 11. FOOTER */
         footer {
+            display: block;
+            width: 100%;
+            position: relative;
+            z-index: 10;
             background-color: var(--text-dark);
             color: #A0A0A0;
-            padding: 40px 20px;
+            padding: 40px 20px calc(60px + env(safe-area-inset-bottom)) 20px;
             font-size: 13px;
             text-align: center;
             border-top: 2px solid rgba(0,0,0,0.1);
-        }
-
-        footer strong {
-            color: #FFFFFF;
-            display: block;
-            font-size: 15px;
-            margin-bottom: 12px;
-        }
-
-        footer p {
-            margin-bottom: 8px;
-            line-height: 1.6;
-        }
-
-        footer a {
-            color: #FFFFFF;
-            text-decoration: none;
+            margin-top: 20px;
         }
     </style>
 </head>
@@ -546,8 +534,8 @@
     <!-- ENGANGSKAMERAER VS. FRIDGEFOTO -->
     <div class="container">
         <div class="vs-section" style="padding: 20px;">
-            <h2 class="section-title" style="margin-bottom: 10px;">Spar skuffelsen</h2>
-            <p style="text-align: center; font-size: 14px; color: #555;">Derfor skal du vælge FridgeFoto i stedet for gammeldags engangskameraer:</p>
+            <h2 class="section-title" style="margin-bottom: 10px;">Ingen skuffelse</h2>
+            <p style="text-align: center; font-size: 14px; color: #555;">Derfor er det smart at vælge FridgeFoto frem for gammeldags engangskameraer:</p>
             <table class="vs-table">
                 <thead>
                     <tr>
@@ -568,14 +556,140 @@
                         <td class="vs-highlight">Med det samme (som køleskabs-magnet)</td>
                     </tr>
                     <tr>
+                        <td><strong>Besvær & porto</strong></td>
+                        <td class="vs-cross">Køb + indsend ruller med posten + vent uger</td>
+                        <td class="vs-highlight">1 kasse til døren + forudbetalt returlabel</td>
+                    </tr>
+                    <tr>
                         <td><strong>Digital backup</strong></td>
                         <td class="vs-cross">Nej (eller dyrt tilkøb)</td>
                         <td class="vs-highlight">Ja, online galleri inkluderet</td>
                     </tr>
+                    <tr>
+                        <td><strong>Samlet pris (ca. 60 skud)</strong></td>
+                        <td class="vs-cross">Ca. 1.050–1.150 kr. (indkøb, porto & fremkaldelse)</td>
+                        <td class="vs-highlight">1.195 kr. alt inkl. (60 magneter + digitale fotos)</td>
+                    </tr>
                 </tbody>
             </table>
+
+            <div style="background: #FFFFFF; border-radius: 12px; padding: 16px; margin-top: 16px; border-left: 4px solid var(--accent-orange); box-shadow: 0 2px 6px var(--shadow-light);">
+                <p style="font-size: 14px; font-weight: 700; color: var(--text-dark); margin-bottom: 6px;">💡 Regnestykket bag engangskameraer:</p>
+                <p style="font-size: 13px; color: #555; line-height: 1.55;">
+                    3 engangskameraer (ca. 450 kr.) + fremkaldelse og digital scanning af 3 ruller (ca. 600 kr.) + porto op til tre gange løber hurtigt op i <strong>over 1.100 kr.</strong> Der findes næsten ingen fotobutikker på gaden længere, så du skal selv pakke og indsende rullerne efter festen – og betale fuld pris for alle de mørke og uskarpe billeder. Med <strong>FridgeFoto</strong> slipper du for alt besværet og får 60 færdige køleskabsmagneter på selve aftenen.
+                </p>
+            </div>
         </div>
     </div>
 
     <!-- PRIS & PAKKE -->
-    <div class="
+    <div class="container">
+        <h2 class="section-title">Hvad koster det?</h2>
+        <div class="pakke-kort">
+            <span class="pakke-badge">Mest populær</span>
+            <h3 class="pakke-navn">Komplet Festkasse</h3>
+            <div class="pakke-pris">1.195 kr. <span style="font-size: 14px; font-weight: normal; color: #555;">/ weekend</span></div>
+            <ul class="pakke-inkluderer">
+                <li>2 stk. Instax Mini Evo (hybrid-kameraer)</li>
+                <li>60 ark film (mulighed for tilkøb)</li>
+                <li>60 stk. selvklæbende magneter til bagsiden</li>
+                <li>Hurtige USB-C opladere &amp; MicroSD-kort</li>
+                <li>Flot kuffert + laminerede guides til festbordene</li>
+                <li>Alle billeder leveret digitalt om tirsdagen</li>
+            </ul>
+            
+            <button onclick="openModal()" class="btn-check-availability">
+                Tjek ledighed
+            </button>
+            <p style="font-size: 12px; color: #666; text-align: center; margin-top: 12px;">Returfragt/forsendelse: +99 kr. (Eller gratis afhentning i Gram)</p>
+        </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="container faq-section">
+        <h2 class="section-title">Ofte stillede spørgsmål</h2>
+        <div class="faq-item">
+            <button class="faq-question">Hvad hvis gæsterne printer alle filmene for hurtigt? <span>+</span></button>
+            <div class="faq-answer">I kan tilkøbe ekstra film ved booking, og I betaler kun for de pakker, I rent faktisk bryder plomberingen på. Ubrudte film tages retur uden beregning.</div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question">Hvad sker der, hvis et kamera går i stykker? <span>+</span></button>
+            <div class="faq-answer">Vores kameraer er robuste, men vi ved, at der kan ske uheld til en fest. Almindelig slitage er dækket, og vi har et trygt depositum på 1.200 kr., der dækker, hvis udstyret bortkommer eller lider voldsom overlast.</div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question">Hvor længe har vi udstyret? <span>+</span></button>
+            <div class="faq-answer">Standardleje løber fra torsdag (hvor du kan hente eller modtage pakken) til mandag kl. 16.00, hvor den skal returneres eller afsendes.</div>
+        </div>
+    </div>
+
+    <!-- POP-UP BOKS (KONTAKT) -->
+    <div id="bookingModal" class="modal-overlay" onclick="closeModalOnBg(event)">
+        <div class="modal-box">
+            <button onclick="closeModal()" class="modal-close">&times;</button>
+            <div class="modal-title">Tjek ledig dato</div>
+            <div class="modal-desc">Kontakt Alexander direkte for at høre, om vi har ledigt til dit arrangement:</div>
+            
+            <div class="contact-links">
+                <a href="sms:+4542645499?body=Hej%20Alexander!%20Jeg%20vil%20gerne%20høre%20om%20I%20har%20ledigt%20til%20min%20fest%20den%20[DATO]" class="contact-btn sms">
+                    💬 Send SMS (+45 42 64 54 99)
+                </a>
+                <a href="tel:+4542645499" class="contact-btn call">
+                    📞 Ring mig op
+                </a>
+                <a href="mailto:fridgefoto@gmail.com?subject=Udlejningsforespørgsel%20via%20FridgeFoto.dk" class="contact-btn email">
+                    ✉️ Send e-mail (fridgefoto@gmail.com)
+                </a>
+            </div>
+        </div>
+    </div>
+
+   <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <strong>FRIDGEFOTO.DK</strong>
+            <p>v/Alexander Birk</p>
+            <p>Stampemøllevej 4, 6510 Gram</p>
+            <p>CVR: 34956413</p>
+            <p style="margin-top: 15px;">Mobil: <a href="tel:+4542645499" style="color: #FFFFFF;">42 64 54 99</a> &nbsp;|&nbsp; E-mail: <a href="mailto:fridgefoto@gmail.com" style="color: #FFFFFF;">fridgefoto@gmail.com</a></p>
+            <p style="margin-top: 25px; font-size: 11px; color: #666;">&copy; 2026 FridgeFoto.dk. Alle rettigheder forbeholdes.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT TIL FAQ & MODAL -->
+    <script>
+        const questions = document.querySelectorAll('.faq-question');
+        questions.forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                const span = question.querySelector('span');
+                
+                if (answer.style.display === 'block') {
+                    answer.style.display = 'none';
+                    span.textContent = '+';
+                } else {
+                    answer.style.display = 'block';
+                    span.textContent = '−';
+                }
+            });
+        });
+
+        const modal = document.getElementById('bookingModal');
+        
+        function openModal() {
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function closeModalOnBg(event) {
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
